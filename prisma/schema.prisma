@@ -1,0 +1,201 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String
+  role      String   @default("OPERATOR")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  auditLogs AuditLog[]
+}
+
+model Subject {
+  id                  String   @id @default(uuid())
+  name                String
+  phone               String
+  email               String?
+  idCard              String?
+  reportNumber        String?
+  reportDate          DateTime?
+  reportStatus        String   @default("PENDING")
+  hospital            String?
+  department          String?
+  tags                String?
+  customFields        String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  followPlans         FollowPlan[]
+  notifications       Notification[]
+  receipts            Receipt[]
+  silenceRules        SilenceRule[]
+}
+
+model FollowPlan {
+  id                  String   @id @default(uuid())
+  subjectId           String
+  name                String
+  description         String?
+  status              String   @default("ACTIVE")
+  timeWindowStart     DateTime
+  timeWindowEnd       DateTime
+  priority            Int      @default(0)
+  tags                String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  subject             Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  schedules           NotificationSchedule[]
+}
+
+model NotificationTemplate {
+  id                  String   @id @default(uuid())
+  name                String
+  version             String
+  channel             String
+  subject             String?
+  content             String
+  variables           String
+  isDefault           Boolean  @default(false)
+  status              String   @default("ACTIVE")
+  createdBy           String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  schedules           NotificationSchedule[]
+  notifications       Notification[]
+}
+
+model NotificationSchedule {
+  id                  String   @id @default(uuid())
+  followPlanId        String
+  templateId          String
+  sendTime            DateTime
+  sendRule            String   @default("IMMEDIATE")
+  cronExpression      String?
+  delayMinutes        Int      @default(0)
+  maxRetries          Int      @default(3)
+  retryInterval       Int      @default(60)
+  status              String   @default("PENDING")
+  lastSentAt          DateTime?
+  nextSendAt          DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  followPlan          FollowPlan @relation(fields: [followPlanId], references: [id], onDelete: Cascade)
+  template            NotificationTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  notifications       Notification[]
+}
+
+model Notification {
+  id                  String   @id @default(uuid())
+  idempotencyKey      String   @unique
+  subjectId           String
+  templateId          String
+  scheduleId          String?
+  channel             String
+  renderedContent     String
+  renderedSubject     String?
+  recipient           String
+  status              String   @default("PENDING")
+  priority            Int      @default(0)
+  sentAt              DateTime?
+  deliveredAt         DateTime?
+  readAt              DateTime?
+  failedAt            DateTime?
+  failureReason       String?
+  retryCount          Int      @default(0)
+  isManual            Boolean  @default(false)
+  isRecalled          Boolean  @default(false)
+  recalledAt          DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  subject             Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  template            NotificationTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  schedule            NotificationSchedule? @relation(fields: [scheduleId], references: [id], onDelete: SetNull)
+  receipts            Receipt[]
+}
+
+model Receipt {
+  id                  String   @id @default(uuid())
+  notificationId      String
+  subjectId           String
+  receiptType         String
+  status              String
+  rawData             String?
+  receivedAt          DateTime @default(now())
+  errorMessage        String?
+  metadata            String?
+
+  notification        Notification @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+  subject             Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+}
+
+model SilenceRule {
+  id                  String   @id @default(uuid())
+  name                String
+  description         String?
+  subjectId           String?
+  channel             String?
+  startDate           DateTime
+  endDate             DateTime
+  startTime           String?
+  endTime             String?
+  daysOfWeek          String?
+  isActive            Boolean  @default(true)
+  reason              String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  subject             Subject? @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+}
+
+model FrequencyControl {
+  id                  String   @id @default(uuid())
+  name                String
+  channel             String?
+  maxPerDay           Int      @default(5)
+  maxPerHour          Int      @default(2)
+  minIntervalMinutes  Int      @default(5)
+  isActive            Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model AuditLog {
+  id                  String   @id @default(uuid())
+  userId              String?
+  action              String
+  resourceType        String
+  resourceId          String?
+  oldValue            String?
+  newValue            String?
+  ipAddress           String?
+  userAgent           String?
+  createdAt           DateTime @default(now())
+
+  user                User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model Statistics {
+  id                  String   @id @default(uuid())
+  date                DateTime @unique
+  channel             String
+  totalSent           Int      @default(0)
+  totalDelivered      Int      @default(0)
+  totalRead           Int      @default(0)
+  totalFailed         Int      @default(0)
+  totalRecalled       Int      @default(0)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
