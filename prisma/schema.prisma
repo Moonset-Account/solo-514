@@ -1,0 +1,141 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "darwin", "darwin-arm64"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  email     String   @unique
+  password  String
+  role      String   @default("APPLICANT")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  topics    Topic[]
+  reviews   Review[]
+  auditLogs AuditLog[]
+}
+
+model Channel {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  topics Topic[]
+}
+
+model Topic {
+  id              String      @id @default(cuid())
+  idempotencyKey  String?     @unique
+  title           String
+  description     String
+  author          String
+  wordCount       Int?
+  category        String?
+  status          String      @default("DRAFT")
+  priority        String      @default("MEDIUM")
+  riskLevel       String      @default("NONE")
+  screenScore     Int?
+  channelId       String?
+  submittedById   String?
+  lockedBy        String?
+  lockedAt        DateTime?
+  submittedAt     DateTime?
+  screenedAt      DateTime?
+  reviewedAt      DateTime?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  channel      Channel?    @relation(fields: [channelId], references: [id])
+  submittedBy  User?       @relation(fields: [submittedById], references: [id])
+  attachments  Attachment[]
+  riskTags     RiskTag[]
+  reviews      Review[]
+  auditLogs    AuditLog[]
+
+  @@index([status])
+  @@index([priority])
+  @@index([riskLevel])
+  @@index([channelId])
+  @@index([submittedById])
+  @@index([createdAt])
+}
+
+model Attachment {
+  id        String   @id @default(cuid())
+  topicId   String
+  fileName  String
+  fileType  String
+  fileSize  Int
+  fileUrl   String
+  createdAt DateTime @default(now())
+
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+}
+
+model RiskTag {
+  id        String   @id @default(cuid())
+  topicId   String
+  tag       String
+  createdAt DateTime @default(now())
+
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@index([topicId])
+}
+
+model Rule {
+  id            String   @id @default(cuid())
+  name          String   @unique
+  description   String?
+  conditionType String
+  conditionValue String
+  riskTag       String
+  riskLevel     String
+  priorityBoost Int      @default(0)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Review {
+  id          String      @id @default(cuid())
+  topicId     String
+  reviewerId  String
+  comment     String
+  isApproved  Boolean?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  topic    Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  reviewer User  @relation(fields: [reviewerId], references: [id])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  topicId   String?
+  userId    String?
+  action    String
+  details   String?
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  topic Topic? @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  user  User?  @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([topicId])
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+}
