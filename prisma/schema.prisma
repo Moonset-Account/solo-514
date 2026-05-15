@@ -1,0 +1,190 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String
+  role      String   @default("VIEWER")
+  password  String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  submittedApplications Application[] @relation("Submitter")
+  assignedApplications  Application[] @relation("AssignedReviewer")
+  reviews               Review[]
+  attachments           Attachment[]
+  auditLogs             AuditLog[]
+
+  @@map("users")
+}
+
+model Candidate {
+  id          String   @id @default(uuid())
+  idCard      String   @unique
+  name        String
+  phone       String?
+  email       String?
+  gender      String?
+  birthDate   DateTime?
+  education   String?
+  address     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  applications Application[]
+
+  @@map("candidates")
+}
+
+model SourceChannel {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  code        String   @unique
+  description String?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  applications Application[]
+
+  @@map("source_channels")
+}
+
+model Application {
+  id              String   @id @default(uuid())
+  idempotencyKey  String   @unique
+  candidateId     String
+  sourceChannelId String
+  submitterId     String
+  status          String   @default("DRAFT")
+  priority        Int      @default(0)
+  riskLevel       String?
+  riskScore       Int      @default(0)
+  riskTags        String   @default("[]")
+  position        String
+  projectName     String?
+  clientName      String?
+  expectedStartDate DateTime?
+  assignedToId    String?
+  assignedAt      DateTime?
+  completedAt     DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  candidate     Candidate       @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  sourceChannel SourceChannel   @relation(fields: [sourceChannelId], references: [id], onDelete: Restrict)
+  submitter     User            @relation("Submitter", fields: [submitterId], references: [id], onDelete: Restrict)
+  assignedTo    User?           @relation("AssignedReviewer", fields: [assignedToId], references: [id], onDelete: SetNull)
+  attachments   Attachment[]
+  screenResults ScreenResult[]
+  reviews       Review[]
+  auditLogs     AuditLog[]
+
+  @@index([status])
+  @@index([riskLevel])
+  @@index([priority])
+  @@index([createdAt])
+  @@map("applications")
+}
+
+model Attachment {
+  id             String   @id @default(uuid())
+  applicationId  String
+  fileName       String
+  fileType       String
+  fileSize       Int
+  fileUrl        String
+  category       String
+  description    String?
+  uploadedById   String
+  createdAt      DateTime @default(now())
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  uploadedBy  User        @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
+
+  @@map("attachments")
+}
+
+model ScreeningRule {
+  id          String    @id @default(uuid())
+  name        String
+  code        String    @unique
+  type        String
+  description String?
+  expression  String
+  riskLevel   String
+  riskScore   Int
+  tags        String    @default("[]")
+  enabled     Boolean   @default(true)
+  priority    Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  screenResults ScreenResult[]
+
+  @@map("screening_rules")
+}
+
+model ScreenResult {
+  id             String    @id @default(uuid())
+  applicationId  String
+  ruleId         String
+  hit            Boolean
+  details        String?
+  riskLevel      String
+  riskScore      Int
+  screenedAt     DateTime  @default(now())
+
+  application Application     @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  rule        ScreeningRule   @relation(fields: [ruleId], references: [id], onDelete: Restrict)
+
+  @@map("screen_results")
+}
+
+model Review {
+  id             String            @id @default(uuid())
+  applicationId  String
+  reviewerId     String
+  reviewType     String
+  comments       String
+  decision       String
+  previousStatus String
+  reviewedAt     DateTime          @default(now())
+  parentReviewId String?
+
+  application  Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  reviewer     User        @relation(fields: [reviewerId], references: [id], onDelete: Restrict)
+  parentReview Review?     @relation("ReviewThread", fields: [parentReviewId], references: [id], onDelete: SetNull)
+  childReviews Review[]    @relation("ReviewThread")
+
+  @@map("reviews")
+}
+
+model AuditLog {
+  id            String       @id @default(uuid())
+  applicationId String?
+  userId        String
+  action        String
+  entityType    String
+  entityId      String
+  oldValue      String?
+  newValue      String?
+  ipAddress     String?
+  userAgent     String?
+  createdAt     DateTime     @default(now())
+
+  application Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  user        User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([createdAt])
+  @@index([action])
+  @@map("audit_logs")
+}

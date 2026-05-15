@@ -1,0 +1,2565 @@
+{
+  "timestamp": "2026-05-15T06:51:01.189Z",
+  "summary": {
+    "passed": 4,
+    "total": 30,
+    "passRate": "13.3"
+  },
+  "results": [
+    {
+      "name": "健康检查",
+      "passed": true,
+      "message": "状态码: 200",
+      "data": null
+    },
+    {
+      "name": "Swagger JSON 可访问",
+      "passed": true,
+      "message": "状态码: 200",
+      "data": null
+    },
+    {
+      "name": "Swagger Schema 已定义",
+      "passed": true,
+      "message": "Schema 数量: 21",
+      "data": null
+    },
+    {
+      "name": "管理员登录",
+      "passed": false,
+      "message": "状态码: 401",
+      "data": null
+    },
+    {
+      "name": "获取 JWT Token",
+      "passed": false,
+      "message": "未获取",
+      "data": null
+    },
+    {
+      "name": "无 Token 访问被拒绝",
+      "passed": true,
+      "message": "状态码: 401",
+      "data": null
+    },
+    {
+      "name": "角色权限控制 - VIEWER 不能创建候选人",
+      "passed": false,
+      "message": "状态码: 401",
+      "data": null
+    },
+    {
+      "name": "创建候选人",
+      "passed": false,
+      "message": "候选人ID: undefined",
+      "data": null
+    },
+    {
+      "name": "身份证号唯一约束",
+      "passed": false,
+      "message": "状态码: 401",
+      "data": null
+    },
+    {
+      "name": "创建申请",
+      "passed": false,
+      "message": "申请ID: undefined",
+      "data": null
+    },
+    {
+      "name": "幂等提交 - 重复请求返回 409",
+      "passed": false,
+      "message": "状态码: 400",
+      "data": null
+    },
+    {
+      "name": "提交申请",
+      "passed": false,
+      "message": "状态: undefined",
+      "data": null
+    },
+    {
+      "name": "分页查询 - 第一页",
+      "passed": false,
+      "message": "返回数量: undefined",
+      "data": null
+    },
+    {
+      "name": "按状态过滤查询",
+      "passed": false,
+      "message": "匹配数量: undefined",
+      "data": null
+    },
+    {
+      "name": "执行规则初筛",
+      "passed": false,
+      "message": "没有找到已提交的申请",
+      "data": null
+    },
+    {
+      "name": "获取筛查结果",
+      "passed": false,
+      "message": "结果数量: 0",
+      "data": null
+    },
+    {
+      "name": "领取申请",
+      "passed": false,
+      "message": "领取数量: 0",
+      "data": null
+    },
+    {
+      "name": "释放申请回队列",
+      "passed": false,
+      "message": "没有已领取的申请可释放",
+      "data": null
+    },
+    {
+      "name": "提交复核意见",
+      "passed": false,
+      "message": "没有待复核的申请",
+      "data": null
+    },
+    {
+      "name": "获取复核意见链",
+      "passed": false,
+      "message": "没有待复核的申请",
+      "data": null
+    },
+    {
+      "name": "驳回申请",
+      "passed": false,
+      "message": "创建测试申请失败",
+      "data": null
+    },
+    {
+      "name": "驳回后重新提交",
+      "passed": false,
+      "message": "创建测试申请失败",
+      "data": null
+    },
+    {
+      "name": "批量复核操作",
+      "passed": false,
+      "message": "创建测试申请失败",
+      "data": null
+    },
+    {
+      "name": "获取审计日志",
+      "passed": false,
+      "message": "日志数量: 0",
+      "data": null
+    },
+    {
+      "name": "按操作类型筛选审计日志",
+      "passed": false,
+      "message": "匹配数量: 0",
+      "data": null
+    },
+    {
+      "name": "获取统计报表",
+      "passed": false,
+      "message": "总申请数: 0",
+      "data": null
+    },
+    {
+      "name": "导出 JSON 格式",
+      "passed": false,
+      "message": "导出数量: 0",
+      "data": null
+    },
+    {
+      "name": "导出 CSV 格式",
+      "passed": false,
+      "message": "导出数量: 0",
+      "data": null
+    },
+    {
+      "name": "申请不存在错误码",
+      "passed": false,
+      "message": "状态码: 401",
+      "data": null
+    },
+    {
+      "name": "候选人不存在错误码",
+      "passed": false,
+      "message": "状态码: 401",
+      "data": null
+    }
+  ],
+  "requests": [
+    {
+      "timestamp": "2026-05-15T06:51:00.985Z",
+      "method": "GET",
+      "url": "/api/health",
+      "status": 200,
+      "request": null,
+      "response": {
+        "status": "ok",
+        "timestamp": "2026-05-15T06:51:00.972Z",
+        "uptime": 3.5156725
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.027Z",
+      "method": "GET",
+      "url": "/docs/json",
+      "status": 200,
+      "request": null,
+      "response": {
+        "openapi": "3.0.3",
+        "info": {
+          "title": "人力外包候选人背景调查复核 API",
+          "description": "完整的背景调查复核系统API文档",
+          "version": "1.0.0"
+        },
+        "components": {
+          "securitySchemes": {
+            "bearerAuth": {
+              "type": "http",
+              "scheme": "bearer",
+              "bearerFormat": "JWT"
+            }
+          },
+          "schemas": {
+            "def-0": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "details": {
+                  "type": "object"
+                }
+              },
+              "title": "ErrorResponse"
+            },
+            "def-1": {
+              "type": "object",
+              "required": [
+                "email",
+                "password"
+              ],
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "format": "email"
+                },
+                "password": {
+                  "type": "string"
+                }
+              },
+              "title": "LoginRequest"
+            },
+            "def-2": {
+              "type": "object",
+              "properties": {
+                "token": {
+                  "type": "string"
+                },
+                "user": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "role": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "title": "LoginResponse"
+            },
+            "def-3": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "idCard": {
+                  "type": "string"
+                },
+                "phone": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "gender": {
+                  "type": "string"
+                },
+                "education": {
+                  "type": "string"
+                },
+                "workExperience": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "updatedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "title": "Candidate"
+            },
+            "def-4": {
+              "type": "object",
+              "required": [
+                "name",
+                "idCard"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "idCard": {
+                  "type": "string"
+                },
+                "phone": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "gender": {
+                  "type": "string"
+                },
+                "education": {
+                  "type": "string"
+                },
+                "workExperience": {
+                  "type": "string"
+                }
+              },
+              "title": "CreateCandidateRequest"
+            },
+            "def-5": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "candidateId": {
+                  "type": "string"
+                },
+                "channelId": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "string"
+                },
+                "riskLevel": {
+                  "type": "string"
+                },
+                "riskTags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "idempotencyKey": {
+                  "type": "string"
+                },
+                "assignedTo": {
+                  "type": "string"
+                },
+                "submittedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "updatedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "title": "Application"
+            },
+            "def-6": {
+              "type": "object",
+              "required": [
+                "candidateId",
+                "channelId"
+              ],
+              "properties": {
+                "candidateId": {
+                  "type": "string"
+                },
+                "channelId": {
+                  "type": "string"
+                },
+                "idempotencyKey": {
+                  "type": "string"
+                },
+                "attachments": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "title": "CreateApplicationRequest"
+            },
+            "def-7": {
+              "type": "object",
+              "properties": {
+                "idempotencyKey": {
+                  "type": "string"
+                }
+              },
+              "title": "SubmitApplicationRequest"
+            },
+            "def-8": {
+              "type": "object",
+              "properties": {
+                "page": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "status": {
+                  "type": "string"
+                },
+                "riskLevel": {
+                  "type": "string"
+                },
+                "keyword": {
+                  "type": "string"
+                }
+              },
+              "title": "PaginationParams"
+            },
+            "def-9": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/def-5"
+                  }
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "page": {
+                  "type": "integer"
+                },
+                "limit": {
+                  "type": "integer"
+                },
+                "totalPages": {
+                  "type": "integer"
+                }
+              },
+              "title": "PaginatedApplications"
+            },
+            "def-10": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "applicationId": {
+                  "type": "string"
+                },
+                "ruleId": {
+                  "type": "string"
+                },
+                "ruleName": {
+                  "type": "string"
+                },
+                "riskLevel": {
+                  "type": "string"
+                },
+                "riskTags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "description": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "title": "ScreeningResult"
+            },
+            "def-11": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "riskLevel": {
+                  "type": "string"
+                },
+                "riskTags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "isActive": {
+                  "type": "boolean"
+                }
+              },
+              "title": "ScreeningRule"
+            },
+            "def-12": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "applicationId": {
+                  "type": "string"
+                },
+                "reviewerId": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "comment": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "title": "Review"
+            },
+            "def-13": {
+              "type": "object",
+              "required": [
+                "applicationId",
+                "status"
+              ],
+              "properties": {
+                "applicationId": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "comment": {
+                  "type": "string"
+                }
+              },
+              "title": "CreateReviewRequest"
+            },
+            "def-14": {
+              "type": "object",
+              "required": [
+                "applicationIds",
+                "status"
+              ],
+              "properties": {
+                "applicationIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "status": {
+                  "type": "string"
+                },
+                "comment": {
+                  "type": "string"
+                }
+              },
+              "title": "BatchReviewRequest"
+            },
+            "def-15": {
+              "type": "object",
+              "properties": {
+                "limit": {
+                  "type": "integer"
+                }
+              },
+              "title": "QueueAssignRequest"
+            },
+            "def-16": {
+              "type": "object",
+              "required": [
+                "applicationId"
+              ],
+              "properties": {
+                "applicationId": {
+                  "type": "string"
+                }
+              },
+              "title": "QueueReleaseRequest"
+            },
+            "def-17": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "userId": {
+                  "type": "string"
+                },
+                "applicationId": {
+                  "type": "string"
+                },
+                "details": {
+                  "type": "object"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "title": "AuditLog"
+            },
+            "def-18": {
+              "type": "object",
+              "properties": {
+                "totalApplications": {
+                  "type": "integer"
+                },
+                "pendingReview": {
+                  "type": "integer"
+                },
+                "approved": {
+                  "type": "integer"
+                },
+                "rejected": {
+                  "type": "integer"
+                },
+                "byRiskLevel": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "level": {
+                        "type": "string"
+                      },
+                      "count": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                },
+                "byChannel": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "channel": {
+                        "type": "string"
+                      },
+                      "count": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              },
+              "title": "StatisticsResponse"
+            },
+            "def-19": {
+              "type": "object",
+              "properties": {
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "csv",
+                    "json"
+                  ]
+                },
+                "status": {
+                  "type": "string"
+                },
+                "startDate": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "endDate": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "title": "ExportRequest"
+            },
+            "def-20": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "generatedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "title": "ExportResponse"
+            }
+          }
+        },
+        "paths": {
+          "/api/auth/login": {
+            "post": {
+              "tags": [
+                "认证"
+              ],
+              "description": "用户登录",
+              "requestBody": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "required": [
+                        "email",
+                        "password"
+                      ],
+                      "properties": {
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "description": "邮箱"
+                        },
+                        "password": {
+                          "type": "string",
+                          "description": "密码"
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": true
+              },
+              "responses": {
+                "200": {
+                  "description": "Default Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "data": {
+                            "type": "object",
+                            "properties": {
+                              "token": {
+                                "type": "string"
+                              },
+                              "user": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "email": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "role": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/api/auth/me": {
+            "get": {
+              "tags": [
+                "认证"
+              ],
+              "description": "获取当前用户信息",
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/candidates/": {
+            "post": {
+              "tags": [
+                "候选人管理"
+              ],
+              "description": "创建候选人",
+              "requestBody": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "required": [
+                        "idCard",
+                        "name"
+                      ],
+                      "properties": {
+                        "idCard": {
+                          "type": "string",
+                          "description": "身份证号"
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "姓名"
+                        },
+                        "phone": {
+                          "type": "string",
+                          "description": "手机号"
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "description": "邮箱"
+                        },
+                        "gender": {
+                          "type": "string",
+                          "enum": [
+                            "男",
+                            "女",
+                            "其他"
+                          ]
+                        },
+                        "birthDate": {
+                          "type": "string",
+                          "format": "date"
+                        },
+                        "education": {
+                          "type": "string",
+                          "description": "学历"
+                        },
+                        "address": {
+                          "type": "string",
+                          "description": "地址"
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": true
+              },
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            },
+            "get": {
+              "tags": [
+                "候选人管理"
+              ],
+              "description": "分页查询候选人列表",
+              "parameters": [
+                {
+                  "schema": {
+                    "type": "number",
+                    "minimum": 1
+                  },
+                  "in": "query",
+                  "name": "page",
+                  "required": false
+                },
+                {
+                  "schema": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "in": "query",
+                  "name": "pageSize",
+                  "required": false
+                },
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "query",
+                  "name": "name",
+                  "required": false,
+                  "description": "姓名模糊搜索"
+                },
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "query",
+                  "name": "idCard",
+                  "required": false,
+                  "description": "身份证号精确搜索"
+                }
+              ],
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/candidates/{id}": {
+            "get": {
+              "tags": [
+                "候选人管理"
+              ],
+              "description": "获取候选人详情",
+              "parameters": [
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "path",
+                  "name": "id",
+                  "required": true,
+                  "description": "候选人ID"
+                }
+              ],
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            },
+            "put": {
+              "tags": [
+                "候选人管理"
+              ],
+              "description": "更新候选人信息",
+              "parameters": [
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "path",
+                  "name": "id",
+                  "required": true,
+                  "description": "候选人ID"
+                }
+              ],
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/channels/": {
+            "get": {
+              "tags": [
+                "来源渠道"
+              ],
+              "description": "获取所有来源渠道",
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            },
+            "post": {
+              "tags": [
+                "来源渠道"
+              ],
+              "description": "创建来源渠道",
+              "requestBody": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "code"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "渠道名称"
+                        },
+                        "code": {
+                          "type": "string",
+                          "description": "渠道编码"
+                        },
+                        "description": {
+                          "type": "string",
+                          "description": "描述"
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": true
+              },
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/applications/": {
+            "post": {
+              "tags": [
+                "申请管理"
+              ],
+              "description": "创建背景调查申请",
+              "requestBody": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "required": [
+                        "idempotencyKey",
+                        "candidateId",
+                        "sourceChannelId",
+                        "position"
+                      ],
+                      "properties": {
+                        "idempotencyKey": {
+                          "type": "string",
+                          "description": "幂等键"
+                        },
+                        "candidateId": {
+                          "type": "string",
+                          "description": "候选人ID"
+                        },
+                        "sourceChannelId": {
+                          "type": "string",
+                          "description": "来源渠道ID"
+                        },
+                        "position": {
+                          "type": "string",
+                          "description": "职位"
+                        },
+                        "projectName": {
+                          "type": "string",
+                          "description": "项目名称"
+                        },
+                        "clientName": {
+                          "type": "string",
+                          "description": "客户名称"
+                        },
+                        "expectedStartDate": {
+                          "type": "string",
+                          "format": "date"
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": true
+              },
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            },
+            "get": {
+              "tags": [
+                "申请管理"
+              ],
+              "description": "分页查询申请列表",
+              "parameters": [
+                {
+                  "schema": {
+                    "type": "number",
+                    "minimum": 1
+                  },
+                  "in": "query",
+                  "name": "page",
+                  "required": false
+                },
+                {
+                  "schema": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "in": "query",
+                  "name": "pageSize",
+                  "required": false
+                },
+                {
+                  "schema": {
+                    "type": "string",
+                    "enum": [
+                      "DRAFT",
+                      "SUBMITTED",
+                      "SCREENING",
+                      "PENDING_REVIEW",
+                      "UNDER_REVIEW",
+                      "APPROVED",
+                      "REJECTED",
+                      "RETURNED",
+                      "CANCELLED"
+                    ]
+                  },
+                  "in": "query",
+                  "name": "status",
+                  "required": false
+                },
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "query",
+                  "name": "candidateName",
+                  "required": false,
+                  "description": "候选人姓名模糊搜索"
+                },
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "query",
+                  "name": "position",
+                  "required": false,
+                  "description": "职位模糊搜索"
+                },
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "query",
+                  "name": "riskLevel",
+                  "required": false,
+                  "description": "风险等级"
+                }
+              ],
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/applications/{id}/submit": {
+            "post": {
+              "tags": [
+                "申请管理"
+              ],
+              "description": "提交申请进入筛查流程",
+              "parameters": [
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "path",
+                  "name": "id",
+                  "required": true,
+                  "description": "申请ID"
+                }
+              ],
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/applications/{id}": {
+            "get": {
+              "tags": [
+                "申请管理"
+              ],
+              "description": "获取申请详情",
+              "parameters": [
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "path",
+                  "name": "id",
+                  "required": true,
+                  "description": "申请ID"
+                }
+              ],
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/applications/{id}/attachments": {
+            "post": {
+              "tags": [
+                "附件管理"
+              ],
+              "description": "添加附件",
+              "requestBody": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "required": [
+                        "fileName",
+                        "fileType",
+                        "fileSize",
+                        "fileUrl",
+                        "category"
+                      ],
+                      "properties": {
+                        "fileName": {
+                          "type": "string"
+                        },
+                        "fileType": {
+                          "type": "string"
+                        },
+                        "fileSize": {
+                          "type": "number"
+                        },
+                        "fileUrl": {
+                          "type": "string"
+                        },
+                        "category": {
+                          "type": "string",
+                          "description": "附件分类：如学历证明、工作证明等"
+                        },
+                        "description": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": true
+              },
+              "parameters": [
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "path",
+                  "name": "id",
+                  "required": true,
+                  "description": "申请ID"
+                }
+              ],
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            },
+            "get": {
+              "tags": [
+                "附件管理"
+              ],
+              "description": "获取申请附件列表",
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "parameters": [
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "path",
+                  "name": "id",
+                  "required": true
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/applications/queue/assign": {
+            "post": {
+              "tags": [
+                "队列管理"
+              ],
+              "description": "从队列领取待复核申请",
+              "requestBody": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/def-15"
+                    }
+                  }
+                }
+              },
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/applications/queue/release": {
+            "post": {
+              "tags": [
+                "队列管理"
+              ],
+              "description": "释放已领取的申请回队列",
+              "requestBody": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/def-16"
+                    }
+                  }
+                }
+              },
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/applications/export": {
+            "post": {
+              "tags": [
+                "统计报表"
+              ],
+              "description": "导出申请数据",
+              "requestBody": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/def-19"
+                    }
+                  }
+                }
+              },
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/screening/{id}/run": {
+            "post": {
+              "tags": [
+                "规则筛查"
+              ],
+              "description": "执行规则筛查",
+              "parameters": [
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "path",
+                  "name": "id",
+                  "required": true,
+                  "description": "申请ID"
+                }
+              ],
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/screening/rules": {
+            "get": {
+              "tags": [
+                "规则筛查"
+              ],
+              "description": "获取所有筛查规则",
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            },
+            "post": {
+              "tags": [
+                "规则筛查"
+              ],
+              "description": "创建筛查规则",
+              "requestBody": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "code",
+                        "type",
+                        "expression",
+                        "riskLevel",
+                        "riskScore"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "规则名称"
+                        },
+                        "code": {
+                          "type": "string",
+                          "description": "规则编码"
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "规则类型"
+                        },
+                        "description": {
+                          "type": "string",
+                          "description": "规则描述"
+                        },
+                        "expression": {
+                          "type": "string",
+                          "description": "规则表达式"
+                        },
+                        "riskLevel": {
+                          "type": "string",
+                          "enum": [
+                            "LOW",
+                            "MEDIUM",
+                            "HIGH",
+                            "CRITICAL"
+                          ],
+                          "description": "风险等级"
+                        },
+                        "riskScore": {
+                          "type": "number",
+                          "description": "风险分值"
+                        },
+                        "priority": {
+                          "type": "number",
+                          "description": "优先级"
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": true
+              },
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/screening/{id}/results": {
+            "get": {
+              "tags": [
+                "规则筛查"
+              ],
+              "description": "获取筛查结果",
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "parameters": [
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "path",
+                  "name": "id",
+                  "required": true
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/review/queue/claim": {
+            "post": {
+              "tags": [
+                "复核流程"
+              ],
+              "description": "领取一个复核任务（按优先级排序）",
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/review/queue/{id}/release": {
+            "post": {
+              "tags": [
+                "复核流程"
+              ],
+              "description": "释放已领取的复核任务",
+              "parameters": [
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "path",
+                  "name": "id",
+                  "required": true,
+                  "description": "申请ID"
+                }
+              ],
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/review/queue/my": {
+            "get": {
+              "tags": [
+                "复核流程"
+              ],
+              "description": "获取我领取的复核任务",
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/review/{id}/review": {
+            "post": {
+              "tags": [
+                "复核流程"
+              ],
+              "description": "提交复核意见",
+              "requestBody": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "required": [
+                        "decision",
+                        "comments"
+                      ],
+                      "properties": {
+                        "decision": {
+                          "type": "string",
+                          "enum": [
+                            "APPROVED",
+                            "REJECTED",
+                            "RETURNED"
+                          ],
+                          "description": "复核决定"
+                        },
+                        "comments": {
+                          "type": "string",
+                          "description": "复核意见"
+                        },
+                        "parentReviewId": {
+                          "type": "string",
+                          "description": "父复核意见ID（用于回复）"
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": true
+              },
+              "parameters": [
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "path",
+                  "name": "id",
+                  "required": true,
+                  "description": "申请ID"
+                }
+              ],
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/review/{id}/reviews": {
+            "get": {
+              "tags": [
+                "复核流程"
+              ],
+              "description": "获取复核意见链（按时间线）",
+              "parameters": [
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "path",
+                  "name": "id",
+                  "required": true,
+                  "description": "申请ID"
+                }
+              ],
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/review/batch-review": {
+            "post": {
+              "tags": [
+                "复核流程"
+              ],
+              "description": "批量复核",
+              "requestBody": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "required": [
+                        "applicationIds",
+                        "decision",
+                        "comments"
+                      ],
+                      "properties": {
+                        "applicationIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "申请ID列表"
+                        },
+                        "decision": {
+                          "type": "string",
+                          "enum": [
+                            "APPROVED",
+                            "REJECTED"
+                          ],
+                          "description": "复核决定"
+                        },
+                        "comments": {
+                          "type": "string",
+                          "description": "复核意见"
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": true
+              },
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/audit/": {
+            "get": {
+              "tags": [
+                "审计日志"
+              ],
+              "description": "获取审计日志",
+              "parameters": [
+                {
+                  "schema": {
+                    "type": "number"
+                  },
+                  "in": "query",
+                  "name": "page",
+                  "required": false
+                },
+                {
+                  "schema": {
+                    "type": "number"
+                  },
+                  "in": "query",
+                  "name": "pageSize",
+                  "required": false
+                },
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "query",
+                  "name": "applicationId",
+                  "required": false
+                },
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "query",
+                  "name": "userId",
+                  "required": false
+                },
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "query",
+                  "name": "action",
+                  "required": false
+                },
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "query",
+                  "name": "entityType",
+                  "required": false
+                },
+                {
+                  "schema": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "in": "query",
+                  "name": "startDate",
+                  "required": false
+                },
+                {
+                  "schema": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "in": "query",
+                  "name": "endDate",
+                  "required": false
+                }
+              ],
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/audit/statistics/dashboard": {
+            "get": {
+              "tags": [
+                "统计报表"
+              ],
+              "description": "获取仪表盘统计数据",
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/audit/statistics/trend": {
+            "get": {
+              "tags": [
+                "统计报表"
+              ],
+              "description": "获取申请趋势数据",
+              "parameters": [
+                {
+                  "schema": {
+                    "type": "number",
+                    "default": 30
+                  },
+                  "in": "query",
+                  "name": "days",
+                  "required": false,
+                  "description": "统计天数"
+                }
+              ],
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          },
+          "/api/audit/export/applications": {
+            "get": {
+              "tags": [
+                "统计报表"
+              ],
+              "description": "导出申请数据",
+              "parameters": [
+                {
+                  "schema": {
+                    "type": "string"
+                  },
+                  "in": "query",
+                  "name": "status",
+                  "required": false
+                },
+                {
+                  "schema": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "in": "query",
+                  "name": "startDate",
+                  "required": false
+                },
+                {
+                  "schema": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "in": "query",
+                  "name": "endDate",
+                  "required": false
+                }
+              ],
+              "security": [
+                {
+                  "bearerAuth": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Default Response"
+                }
+              }
+            }
+          }
+        },
+        "servers": [
+          {
+            "url": "http://localhost:3000",
+            "description": "开发环境"
+          }
+        ],
+        "tags": [
+          {
+            "name": "认证",
+            "description": "用户登录认证相关接口"
+          },
+          {
+            "name": "候选人管理",
+            "description": "候选人信息管理接口"
+          },
+          {
+            "name": "来源渠道",
+            "description": "来源渠道管理接口"
+          },
+          {
+            "name": "申请管理",
+            "description": "背景调查申请管理接口"
+          },
+          {
+            "name": "规则筛查",
+            "description": "自动规则筛查引擎接口"
+          },
+          {
+            "name": "复核流程",
+            "description": "人工复核流程接口"
+          },
+          {
+            "name": "审计日志",
+            "description": "操作审计日志接口"
+          },
+          {
+            "name": "统计报表",
+            "description": "数据统计和报表接口"
+          }
+        ]
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.069Z",
+      "method": "POST",
+      "url": "/api/auth/login",
+      "status": 401,
+      "request": {
+        "email": "admin@example.com",
+        "password": "admin123"
+      },
+      "response": {
+        "code": "B0001",
+        "message": "认证失败"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.074Z",
+      "method": "GET",
+      "url": "/api/applications",
+      "status": 401,
+      "request": null,
+      "response": {
+        "code": "B0001",
+        "message": "认证失败"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.087Z",
+      "method": "POST",
+      "url": "/api/auth/login",
+      "status": 401,
+      "request": {
+        "email": "viewer@example.com",
+        "password": "viewer123"
+      },
+      "response": {
+        "code": "B0001",
+        "message": "认证失败"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.094Z",
+      "method": "POST",
+      "url": "/api/candidates",
+      "status": 401,
+      "request": {
+        "name": "测试候选人",
+        "idCard": "110101199001011234"
+      },
+      "response": {
+        "code": "B0001",
+        "message": "认证失败"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.104Z",
+      "method": "POST",
+      "url": "/api/candidates",
+      "status": 400,
+      "request": {
+        "name": "张三",
+        "idCard": "110101199001011235",
+        "phone": "13800138000",
+        "email": "zhangsan@example.com",
+        "gender": "MALE",
+        "education": "BACHELOR"
+      },
+      "response": {
+        "statusCode": 400,
+        "code": "FST_ERR_VALIDATION",
+        "error": "Bad Request",
+        "message": "body/gender must be equal to one of the allowed values"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.111Z",
+      "method": "POST",
+      "url": "/api/candidates",
+      "status": 401,
+      "request": {
+        "name": "张三重复",
+        "idCard": "110101199001011235"
+      },
+      "response": {
+        "code": "B0001",
+        "message": "认证失败"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.118Z",
+      "method": "POST",
+      "url": "/api/applications",
+      "status": 400,
+      "request": {
+        "idempotencyKey": "test-key-1778827861112",
+        "sourceChannelId": "default-channel",
+        "position": "测试工程师",
+        "projectName": "测试项目",
+        "clientName": "测试客户"
+      },
+      "response": {
+        "statusCode": 400,
+        "code": "FST_ERR_VALIDATION",
+        "error": "Bad Request",
+        "message": "body must have required property 'candidateId'"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.131Z",
+      "method": "POST",
+      "url": "/api/applications",
+      "status": 400,
+      "request": {
+        "idempotencyKey": "test-key-1778827861112",
+        "sourceChannelId": "default-channel",
+        "position": "测试工程师"
+      },
+      "response": {
+        "statusCode": 400,
+        "code": "FST_ERR_VALIDATION",
+        "error": "Bad Request",
+        "message": "body must have required property 'candidateId'"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.135Z",
+      "method": "POST",
+      "url": "/api/applications/undefined/submit",
+      "status": 401,
+      "request": {},
+      "response": {
+        "code": "B0001",
+        "message": "认证失败"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.138Z",
+      "method": "POST",
+      "url": "/api/applications",
+      "status": 400,
+      "request": {
+        "idempotencyKey": "test-key-1778827861136-0",
+        "sourceChannelId": "default-channel",
+        "position": "职位0"
+      },
+      "response": {
+        "statusCode": 400,
+        "code": "FST_ERR_VALIDATION",
+        "error": "Bad Request",
+        "message": "body must have required property 'candidateId'"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.142Z",
+      "method": "POST",
+      "url": "/api/applications",
+      "status": 400,
+      "request": {
+        "idempotencyKey": "test-key-1778827861138-1",
+        "sourceChannelId": "default-channel",
+        "position": "职位1"
+      },
+      "response": {
+        "statusCode": 400,
+        "code": "FST_ERR_VALIDATION",
+        "error": "Bad Request",
+        "message": "body must have required property 'candidateId'"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.143Z",
+      "method": "POST",
+      "url": "/api/applications",
+      "status": 400,
+      "request": {
+        "idempotencyKey": "test-key-1778827861142-2",
+        "sourceChannelId": "default-channel",
+        "position": "职位2"
+      },
+      "response": {
+        "statusCode": 400,
+        "code": "FST_ERR_VALIDATION",
+        "error": "Bad Request",
+        "message": "body must have required property 'candidateId'"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.144Z",
+      "method": "POST",
+      "url": "/api/applications",
+      "status": 400,
+      "request": {
+        "idempotencyKey": "test-key-1778827861143-3",
+        "sourceChannelId": "default-channel",
+        "position": "职位3"
+      },
+      "response": {
+        "statusCode": 400,
+        "code": "FST_ERR_VALIDATION",
+        "error": "Bad Request",
+        "message": "body must have required property 'candidateId'"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.145Z",
+      "method": "POST",
+      "url": "/api/applications",
+      "status": 400,
+      "request": {
+        "idempotencyKey": "test-key-1778827861144-4",
+        "sourceChannelId": "default-channel",
+        "position": "职位4"
+      },
+      "response": {
+        "statusCode": 400,
+        "code": "FST_ERR_VALIDATION",
+        "error": "Bad Request",
+        "message": "body must have required property 'candidateId'"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.147Z",
+      "method": "GET",
+      "url": "/api/applications?page=1&pageSize=3",
+      "status": 401,
+      "request": null,
+      "response": {
+        "code": "B0001",
+        "message": "认证失败"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.148Z",
+      "method": "GET",
+      "url": "/api/applications?status=DRAFT&page=1&pageSize=10",
+      "status": 401,
+      "request": null,
+      "response": {
+        "code": "B0001",
+        "message": "认证失败"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.151Z",
+      "method": "POST",
+      "url": "/api/applications",
+      "status": 400,
+      "request": {
+        "idempotencyKey": "screen-test-1778827861148-0",
+        "sourceChannelId": "default-channel",
+        "position": "筛查测试职位"
+      },
+      "response": {
+        "statusCode": 400,
+        "code": "FST_ERR_VALIDATION",
+        "error": "Bad Request",
+        "message": "body must have required property 'candidateId'"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.153Z",
+      "method": "POST",
+      "url": "/api/applications",
+      "status": 400,
+      "request": {
+        "idempotencyKey": "screen-test-1778827861151-1",
+        "sourceChannelId": "default-channel",
+        "position": "筛查测试职位"
+      },
+      "response": {
+        "statusCode": 400,
+        "code": "FST_ERR_VALIDATION",
+        "error": "Bad Request",
+        "message": "body must have required property 'candidateId'"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.154Z",
+      "method": "POST",
+      "url": "/api/applications",
+      "status": 400,
+      "request": {
+        "idempotencyKey": "screen-test-1778827861153-2",
+        "sourceChannelId": "default-channel",
+        "position": "筛查测试职位"
+      },
+      "response": {
+        "statusCode": 400,
+        "code": "FST_ERR_VALIDATION",
+        "error": "Bad Request",
+        "message": "body must have required property 'candidateId'"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.155Z",
+      "method": "GET",
+      "url": "/api/applications?status=SUBMITTED&page=1&pageSize=10",
+      "status": 401,
+      "request": null,
+      "response": {
+        "code": "B0001",
+        "message": "认证失败"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.155Z",
+      "method": "GET",
+      "url": "/api/screening/results/undefined",
+      "status": 404,
+      "request": null,
+      "response": {
+        "message": "Route GET:/api/screening/results/undefined not found",
+        "error": "Not Found",
+        "statusCode": 404
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.156Z",
+      "method": "GET",
+      "url": "/api/applications?status=SUBMITTED&page=1&pageSize=10",
+      "status": 401,
+      "request": null,
+      "response": {
+        "code": "B0001",
+        "message": "认证失败"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.158Z",
+      "method": "POST",
+      "url": "/api/applications/queue/assign",
+      "status": 401,
+      "request": {
+        "limit": 2
+      },
+      "response": {
+        "code": "B0001",
+        "message": "认证失败"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.159Z",
+      "method": "GET",
+      "url": "/api/applications?status=UNDER_REVIEW&page=1&pageSize=10",
+      "status": 401,
+      "request": null,
+      "response": {
+        "code": "B0001",
+        "message": "认证失败"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.162Z",
+      "method": "POST",
+      "url": "/api/applications",
+      "status": 400,
+      "request": {
+        "idempotencyKey": "return-test-1778827861160",
+        "sourceChannelId": "default-channel",
+        "position": "驳回重提测试"
+      },
+      "response": {
+        "statusCode": 400,
+        "code": "FST_ERR_VALIDATION",
+        "error": "Bad Request",
+        "message": "body must have required property 'candidateId'"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.167Z",
+      "method": "POST",
+      "url": "/api/applications",
+      "status": 400,
+      "request": {
+        "idempotencyKey": "batch-test-1778827861164-0",
+        "sourceChannelId": "default-channel",
+        "position": "批量测试0"
+      },
+      "response": {
+        "statusCode": 400,
+        "code": "FST_ERR_VALIDATION",
+        "error": "Bad Request",
+        "message": "body must have required property 'candidateId'"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.169Z",
+      "method": "POST",
+      "url": "/api/applications",
+      "status": 400,
+      "request": {
+        "idempotencyKey": "batch-test-1778827861168-1",
+        "sourceChannelId": "default-channel",
+        "position": "批量测试1"
+      },
+      "response": {
+        "statusCode": 400,
+        "code": "FST_ERR_VALIDATION",
+        "error": "Bad Request",
+        "message": "body must have required property 'candidateId'"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.171Z",
+      "method": "POST",
+      "url": "/api/applications",
+      "status": 400,
+      "request": {
+        "idempotencyKey": "batch-test-1778827861169-2",
+        "sourceChannelId": "default-channel",
+        "position": "批量测试2"
+      },
+      "response": {
+        "statusCode": 400,
+        "code": "FST_ERR_VALIDATION",
+        "error": "Bad Request",
+        "message": "body must have required property 'candidateId'"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.175Z",
+      "method": "GET",
+      "url": "/api/audit?page=1&pageSize=20",
+      "status": 401,
+      "request": null,
+      "response": {
+        "code": "B0001",
+        "message": "认证失败"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.176Z",
+      "method": "GET",
+      "url": "/api/audit?action=CREATE&page=1&pageSize=20",
+      "status": 401,
+      "request": null,
+      "response": {
+        "code": "B0001",
+        "message": "认证失败"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.178Z",
+      "method": "GET",
+      "url": "/api/audit/statistics",
+      "status": 404,
+      "request": null,
+      "response": {
+        "message": "Route GET:/api/audit/statistics not found",
+        "error": "Not Found",
+        "statusCode": 404
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.181Z",
+      "method": "POST",
+      "url": "/api/applications/export",
+      "status": 401,
+      "request": {
+        "format": "json"
+      },
+      "response": {
+        "code": "B0001",
+        "message": "认证失败"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.183Z",
+      "method": "POST",
+      "url": "/api/applications/export",
+      "status": 401,
+      "request": {
+        "format": "csv"
+      },
+      "response": {
+        "code": "B0001",
+        "message": "认证失败"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.184Z",
+      "method": "GET",
+      "url": "/api/applications/non-existent-id",
+      "status": 401,
+      "request": null,
+      "response": {
+        "code": "B0001",
+        "message": "认证失败"
+      }
+    },
+    {
+      "timestamp": "2026-05-15T06:51:01.187Z",
+      "method": "POST",
+      "url": "/api/applications",
+      "status": 401,
+      "request": {
+        "idempotencyKey": "test-error-1778827861185",
+        "candidateId": "non-existent-candidate-id",
+        "sourceChannelId": "default-channel",
+        "position": "测试"
+      },
+      "response": {
+        "code": "B0001",
+        "message": "认证失败"
+      }
+    }
+  ]
+}

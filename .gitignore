@@ -1,0 +1,12 @@
+node_modules
+dist
+*.db
+.env
+.DS_Store
+*.log
+npm-debug.log*
+e2e-test-report.txt
+http-api-test-report.*
+*.txt
+!README.md
+prisma/migrations
