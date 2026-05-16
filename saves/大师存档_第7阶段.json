@@ -1,0 +1,73 @@
+{
+  "name": "大师存档_第7阶段",
+  "description": "高玩进阶存档，第7阶段接近结局，资源充足，可体验所有结局分支",
+  "timestamp": "2026-05-16T15:45:00.000Z",
+  "state": {
+    "phase": 7,
+    "maxPhase": 8,
+    "resources": {
+      "money": 2500,
+      "parts": 12,
+      "reputation": 90,
+      "time": 2,
+      "maxTime": 8
+    },
+    "characters": [
+      {
+        "id": "master",
+        "name": "陈师父",
+        "title": "钟表世家传人",
+        "description": "你的恩师，传承了百年钟表修复技艺。为人严厉但心地善良。",
+        "relationship": 95,
+        "maxRelationship": 100,
+        "traits": ["传统", "严格", "技艺精湛"],
+        "avatar": "👴"
+      },
+      {
+        "id": "collector",
+        "name": "林收藏家",
+        "title": "古董鉴赏家",
+        "description": "富有的收藏家，对古董钟表有深厚研究，是你的重要客户。",
+        "relationship": 88,
+        "maxRelationship": 100,
+        "traits": ["富有", "挑剔", "知识渊博"],
+        "avatar": "🧔"
+      },
+      {
+        "id": "apprentice",
+        "name": "小师妹",
+        "title": "学徒",
+        "description": "刚入行的小学徒，对钟表修复充满热情，但经验不足。",
+        "relationship": 92,
+        "maxRelationship": 100,
+        "traits": ["勤奋", "好奇", "年轻"],
+        "avatar": "👧"
+      },
+      {
+        "id": "merchant",
+        "name": "王商人",
+        "title": "零件供应商",
+        "description": "经营古董钟表零件生意，为人精明但讲信用。",
+        "relationship": 80,
+        "maxRelationship": 100,
+        "traits": ["精明", "务实", "可靠"],
+        "avatar": "👨‍💼"
+      }
+    ],
+    "currentOrders": [],
+    "completedOrders": ["order1", "order2", "order3", "order4", "order5"],
+    "events": [],
+    "triggeredEvents": ["event1", "event2", "event3", "event4", "event5"],
+    "currentEvent": null,
+    "isPaused": false,
+    "isTutorial": false,
+    "tutorialStep": 0,
+    "cycle": 2,
+    "ending": null,
+    "showEnding": false,
+    "showCycleResult": false,
+    "message": null,
+    "selectedOrder": null,
+    "showOrderDetail": false
+  }
+}

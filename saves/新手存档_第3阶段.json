@@ -1,0 +1,118 @@
+{
+  "name": "新手存档_第3阶段",
+  "description": "适合新手体验游戏基础玩法的存档，已完成前2阶段游戏内容",
+  "timestamp": "2026-05-16T10:30:00.000Z",
+  "state": {
+    "phase": 3,
+    "maxPhase": 8,
+    "resources": {
+      "money": 1200,
+      "parts": 8,
+      "reputation": 65,
+      "time": 5,
+      "maxTime": 8
+    },
+    "characters": [
+      {
+        "id": "master",
+        "name": "陈师父",
+        "title": "钟表世家传人",
+        "description": "你的恩师，传承了百年钟表修复技艺。为人严厉但心地善良。",
+        "relationship": 85,
+        "maxRelationship": 100,
+        "traits": ["传统", "严格", "技艺精湛"],
+        "avatar": "👴"
+      },
+      {
+        "id": "collector",
+        "name": "林收藏家",
+        "title": "古董鉴赏家",
+        "description": "富有的收藏家，对古董钟表有深厚研究，是你的重要客户。",
+        "relationship": 70,
+        "maxRelationship": 100,
+        "traits": ["富有", "挑剔", "知识渊博"],
+        "avatar": "🧔"
+      },
+      {
+        "id": "apprentice",
+        "name": "小师妹",
+        "title": "学徒",
+        "description": "刚入行的小学徒，对钟表修复充满热情，但经验不足。",
+        "relationship": 90,
+        "maxRelationship": 100,
+        "traits": ["勤奋", "好奇", "年轻"],
+        "avatar": "👧"
+      },
+      {
+        "id": "merchant",
+        "name": "王商人",
+        "title": "零件供应商",
+        "description": "经营古董钟表零件生意，为人精明但讲信用。",
+        "relationship": 75,
+        "maxRelationship": 100,
+        "traits": ["精明", "务实", "可靠"],
+        "avatar": "👨‍💼"
+      }
+    ],
+    "currentOrders": [
+      {
+        "id": "order5",
+        "clientId": "collector",
+        "title": "神秘天文钟",
+        "description": "林收藏家带来一件极其罕见的天文钟，结构复杂到无人能修复。",
+        "difficulty": 5,
+        "reward": {
+          "money": 1000,
+          "reputation": 50
+        },
+        "cost": {
+          "time": 5,
+          "parts": 4
+        },
+        "deadline": 8,
+        "requirements": [],
+        "choices": [
+          {
+            "id": "choice1",
+            "text": "接受挑战，潜心研究",
+            "effect": {
+              "parts": -4,
+              "time": -5,
+              "money": 1000,
+              "reputation": 50,
+              "relationship": {
+                "characterId": "collector",
+                "change": 25
+              }
+            }
+          },
+          {
+            "id": "choice2",
+            "text": "推荐给其他师傅",
+            "effect": {
+              "reputation": -10,
+              "relationship": {
+                "characterId": "collector",
+                "change": -15
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "completedOrders": ["order1", "order2"],
+    "events": [],
+    "triggeredEvents": ["event1", "event2"],
+    "currentEvent": null,
+    "isPaused": false,
+    "isTutorial": false,
+    "tutorialStep": 0,
+    "cycle": 1,
+    "ending": null,
+    "showEnding": false,
+    "showCycleResult": false,
+    "message": null,
+    "selectedOrder": null,
+    "showOrderDetail": false
+  }
+}
