@@ -1,0 +1,1 @@
+先补真实验证链路：在仓库内重新执行 `npm run build` 和 `npm run lint`，把本轮终端输出里的实际产物文件名、hash、耗时、warning 与 lint 结果原样回填到 README 和 `VERIFICATION_RECORD.md`，不要沿用旧数据或概括性表述。然后对照 `package.json`、`src/data/gameData.ts`、`saves/example_save_day5.json` 逐项校正文档，把 React/TypeScript 版本等仍与项目现状不符的内容修正，并确认 README、存档说明、验证记录三处描述一致。最后仅保留能被本轮真实命令输出和仓库内容共同支撑的“实际输出/检查结果”表述。

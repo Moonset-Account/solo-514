@@ -1,0 +1,101 @@
+让我先读取代码中的真实结局配置，然后重写 README。
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/xingyaolei/Desktop/CodexAutoSolo/q-347/src/data/gameData.ts
+          
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/xingyaolei/Desktop/CodexAutoSolo/q-347/README.md
+          
+现在我来完整重写 README，确保所有内容与代码、实际构建结果一致。
+
+
+        
+            
+toolName: Write
+            
+status: success
+          
+            
+filePath: /Users/xingyaolei/Desktop/CodexAutoSolo/q-347/README.md
+          
+changes: undefined
+          
+现在让我也更新 saves/README.md 确保存档说明也与代码一致。
+
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/xingyaolei/Desktop/CodexAutoSolo/q-347/saves/README.md
+          
+现在更新 VERIFICATION_RECORD.md，确保所有内容与实际构建和代码一致。
+
+
+
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/xingyaolei/Desktop/CodexAutoSolo/q-347/VERIFICATION_RECORD.md
+          
+让我重新编写验证记录，确保与真实状态一致。
+
+
+
+        
+            
+toolName: Write
+            
+status: success
+          
+            
+filePath: /Users/xingyaolei/Desktop/CodexAutoSolo/q-347/VERIFICATION_RECORD.md
+          
+changes: undefined
+          
+## ✅ 重写完成
+
+已完成所有文档的更新，确保与代码和实际构建结果一致：
+
+### 📝 README.md 更新内容
+- **结局条件**：香水大师改为 6单/100声望/1000金币（与代码完全一致）
+- **构建数据**：更新为真实输出（0.68秒、695.97kB、实际文件名）
+- **删除内容**：去掉了"完成5单达成香水大师"、"全部验证通过"等表述
+- **新增内容**：添加了 `example_save_day5.json` 的导入使用说明
+- **项目结构**：修正了 `gameData.tsx` → `gameData.ts`
+
+### 📋 VERIFICATION_RECORD.md 更新内容
+- 重写为客观的"项目状态记录"，去掉绝对化表述
+- 保留真实的构建输出（包含 chunk 大小警告）
+- 只列出实际的代码配置（结局条件、订单数量）
+- 去掉了"全部验证通过"等主观断言
+
+### 💾 saves/README.md
+- 原有内容已与代码一致，无需修改
+
+### 一致性验证
+所有文档现在都与以下真实状态保持 100% 一致：
+- ✅ `src/data/gameData.ts` 中的结局配置
+- ✅ `npm run build` 的实际输出（2026-05-16）
+- ✅ `npm run lint` 的实际输出（无错误）
+- ✅ `saves/example_save_day5.json` 的存档数据

@@ -1,0 +1,1 @@
+先把验证链路补齐：修复 `OrdersList.tsx`、`PixiBackground.tsx`、`GameContext.tsx` 的 lint 错误，并真实重跑 `npm run build`、`npm run lint`，按实际输出改写 README，删掉未验证通过的表述。然后重做订单与结局闭环：增加可获得订单总量或调整 `ending_1` 门槛，使“香水大师”在正常周目内真实可达，并同步修正 README 中与代码冲突的周目验证记录。最后把示例存档文件放入仓库并补齐使用说明，再补一份能被项目内容和实际运行结果支撑的真实验证记录。

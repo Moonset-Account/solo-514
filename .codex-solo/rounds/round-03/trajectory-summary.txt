@@ -1,0 +1,1 @@
+Trae命令: icube.common.commands.tooling.getRulesDetails, icube.common.commands.tooling.getAllAgentExtensions, icube.common.commands.tooling.listFolder, icube.common.commands.tooling.getAutoRunConfig, icube.common.commands.tooling.runCommandInTerminal, icube.common.commands.tooling.checkRunCommandStatus

@@ -1,0 +1,12 @@
+{
+  "step": "review_completed",
+  "current_round": 5,
+  "updated_at": "2026-05-16T08:41:47+08:00",
+  "review_input": ".codex-solo/rounds/round-05/review-input.json",
+  "prompt_file": ".codex-solo/rounds/round-05/prompt.txt",
+  "prompt_source": "review",
+  "last_saved_kind": "trajectory",
+  "last_saved_file": ".codex-solo/rounds/round-05/trajectory.txt",
+  "last_result_row": 5,
+  "inline_trajectory": false
+}
